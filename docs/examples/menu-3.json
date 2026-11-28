@@ -1,0 +1,53 @@
+{
+  "id": 3,
+  "canteen_id": 3,
+  "valid_on": null,
+  "updated_at": "2026-11-03T12:00:00+03:00",
+  "dishes": [
+    {
+      "id": 7,
+      "canteen_id": 3,
+      "name": "Сэндвич с тунцом",
+      "category": "Сэндвичи",
+      "price": "230.00",
+      "portion_grams": null,
+      "portion_ml": null,
+      "calories": null,
+      "calories_unit": null,
+      "description": null,
+      "available_from": null,
+      "available_until": null,
+      "is_available": true
+    },
+    {
+      "id": 8,
+      "canteen_id": 3,
+      "name": "Донат",
+      "category": "Десерты и выпечка",
+      "price": "110.00",
+      "portion_grams": null,
+      "portion_ml": null,
+      "calories": null,
+      "calories_unit": null,
+      "description": null,
+      "available_from": null,
+      "available_until": null,
+      "is_available": true
+    },
+    {
+      "id": 9,
+      "canteen_id": 3,
+      "name": "Манго-маракуйя-чиа",
+      "category": "Авторский фруктовый чай",
+      "price": "280.00",
+      "portion_grams": null,
+      "portion_ml": 450,
+      "calories": null,
+      "calories_unit": null,
+      "description": null,
+      "available_from": null,
+      "available_until": null,
+      "is_available": true
+    }
+  ]
+}

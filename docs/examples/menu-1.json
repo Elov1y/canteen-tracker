@@ -1,0 +1,53 @@
+{
+  "id": 1,
+  "canteen_id": 1,
+  "valid_on": null,
+  "updated_at": "2026-11-03T12:00:00+03:00",
+  "dishes": [
+    {
+      "id": 1,
+      "canteen_id": 1,
+      "name": "Бургер с говядиной",
+      "category": "Фастфуд",
+      "price": "263.50",
+      "portion_grams": 240,
+      "portion_ml": null,
+      "calories": null,
+      "calories_unit": null,
+      "description": null,
+      "available_from": null,
+      "available_until": null,
+      "is_available": true
+    },
+    {
+      "id": 2,
+      "canteen_id": 1,
+      "name": "Американо",
+      "category": "Кофе зерновой",
+      "price": "155.00",
+      "portion_grams": null,
+      "portion_ml": 200,
+      "calories": null,
+      "calories_unit": null,
+      "description": null,
+      "available_from": null,
+      "available_until": null,
+      "is_available": true
+    },
+    {
+      "id": 3,
+      "canteen_id": 1,
+      "name": "Комбо 3",
+      "category": "Комбо",
+      "price": "305.00",
+      "portion_grams": null,
+      "portion_ml": null,
+      "calories": null,
+      "calories_unit": null,
+      "description": "Буррито с говядиной; картофель фри или по-деревенски — 100 г; чай или морс",
+      "available_from": "12:00",
+      "available_until": "16:00",
+      "is_available": true
+    }
+  ]
+}

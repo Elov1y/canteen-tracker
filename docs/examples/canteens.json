@@ -1,0 +1,44 @@
+[
+  {
+    "id": 1,
+    "name": "Верхний UNIfood",
+    "building": "А, главный холл",
+    "floor": "2",
+    "landmark": "Вернадского, 78. В главном холле напротив гардероба, за большим телевизионным экраном",
+    "latitude": null,
+    "longitude": null,
+    "opening_hours": "Пн–Сб: 09:00–21:00; Вс: выходной",
+    "working_days": [1, 2, 3, 4, 5, 6],
+    "opens_at": "09:00",
+    "closes_at": "21:00",
+    "timezone": "Europe/Moscow"
+  },
+  {
+    "id": 2,
+    "name": "Buffet (left side)",
+    "building": "А",
+    "floor": "2",
+    "landmark": "Вернадского, 78. В корпусе А, правая штанина. Декорации — аквариум с пузырьками",
+    "latitude": null,
+    "longitude": null,
+    "opening_hours": "Пн–Сб: 09:00–18:00; Вс: выходной",
+    "working_days": [1, 2, 3, 4, 5, 6],
+    "opens_at": "09:00",
+    "closes_at": "18:00",
+    "timezone": "Europe/Moscow"
+  },
+  {
+    "id": 3,
+    "name": "Buffet (right side)",
+    "building": "А",
+    "floor": "2",
+    "landmark": "Вернадского, 78. В корпусе А, правая штанина. Декорации — лианы и растения",
+    "latitude": null,
+    "longitude": null,
+    "opening_hours": "Пн–Сб: 09:00–18:00; Вс: выходной",
+    "working_days": [1, 2, 3, 4, 5, 6],
+    "opens_at": "09:00",
+    "closes_at": "18:00",
+    "timezone": "Europe/Moscow"
+  }
+]
