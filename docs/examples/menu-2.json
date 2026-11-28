@@ -1,0 +1,53 @@
+{
+  "id": 2,
+  "canteen_id": 2,
+  "valid_on": null,
+  "updated_at": "2026-11-03T12:00:00+03:00",
+  "dishes": [
+    {
+      "id": 4,
+      "canteen_id": 2,
+      "name": "Багет с курицей и сыром",
+      "category": "Багеты",
+      "price": "280.00",
+      "portion_grams": null,
+      "portion_ml": null,
+      "calories": null,
+      "calories_unit": null,
+      "description": null,
+      "available_from": null,
+      "available_until": null,
+      "is_available": true
+    },
+    {
+      "id": 5,
+      "canteen_id": 2,
+      "name": "Латте",
+      "category": "Классический кофе",
+      "price": "260.00",
+      "portion_grams": null,
+      "portion_ml": 350,
+      "calories": null,
+      "calories_unit": null,
+      "description": null,
+      "available_from": null,
+      "available_until": null,
+      "is_available": true
+    },
+    {
+      "id": 6,
+      "canteen_id": 2,
+      "name": "Цезарь с курицей",
+      "category": "Салаты",
+      "price": "260.00",
+      "portion_grams": null,
+      "portion_ml": null,
+      "calories": null,
+      "calories_unit": null,
+      "description": null,
+      "available_from": null,
+      "available_until": null,
+      "is_available": true
+    }
+  ]
+}
