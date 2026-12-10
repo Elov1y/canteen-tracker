@@ -1,0 +1,68 @@
+
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>Столовые РТУ МИРЭА</title>
+  <link rel="stylesheet" href="/canteen-tracker/static/canteen/site.css">
+  <script src="/canteen-tracker/static/canteen/site.js" defer></script>
+  
+</head>
+<body data-canteen-id="7" data-api-root="/canteen-tracker/api/canteens" data-site-root="/canteen-tracker/" data-static-site data-pages-backend="">
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="/canteen-tracker/">
+        <span class="brand-mark" aria-hidden="true"><i></i></span>
+        <span class="brand-name">Перемена <span class="brand-campus">РТУ МИРЭА</span></span>
+      </a>
+      
+      <button class="theme-button" type="button"><span class="theme-icon" aria-hidden="true"></span><span class="theme-label">Светлая тема</span></button>
+    </div>
+  </header>
+
+  <main class="shell">
+    
+      <a class="back-link" href="/canteen-tracker/">К списку столовых</a>
+      <div id="canteen-detail" aria-busy="true">
+        <h1>Столовая</h1>
+        <p class="message" role="status">Загружаем карточку…</p>
+      </div>
+      
+        <p class="room-map-link">
+          <a class="text-link" href="https://pulse.mirea.ru/services/maps?campus=019f9340-d2cc-7c8a-8472-2cbcc2dd3de3&amp;room=019d2e6f-7b21-758a-9e7a-1a21bc63a0c0" target="_blank" rel="noopener noreferrer">Показать помещение на карте Пульса</a>
+        </p>
+      
+      <section id="menu-section" class="menu-section" aria-labelledby="menu-title" hidden>
+        <div class="section-head">
+          <h2 id="menu-title">Меню</h2>
+          <span class="menu-date" id="menu-date"></span>
+        </div>
+        <p class="menu-note">Наличие блюд уточняйте на месте.</p>
+        <div id="menu" aria-busy="true">
+          <p class="message" role="status">Загружаем меню…</p>
+        </div>
+      </section>
+    
+  </main>
+
+  <template id="queue-report-template">
+    <form class="queue-report" method="post">
+      
+      <fieldset>
+        <legend>Как сейчас с очередью?</legend>
+        <div class="queue-options">
+          <button type="submit" class="outline-button" name="level" value="low">Небольшая</button>
+          <button type="submit" class="outline-button" name="level" value="medium">Средняя</button>
+          <button type="submit" class="outline-button" name="level" value="high">Большая</button>
+        </div>
+      </fieldset>
+      <p class="queue-rule">Для статуса нужны совпадающие отметки большинства, минимум две.</p>
+      <p class="queue-feedback" role="status"></p>
+    </form>
+  </template>
+
+  <footer class="shell footer"><span>Перемена · РТУ МИРЭА</span><span>Проспект Вернадского, 78</span></footer>
+</body>
+</html>
