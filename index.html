@@ -10,25 +10,25 @@
   <script src="/canteen-tracker/static/canteen/site.js" defer></script>
   <script src="/canteen-tracker/static/canteen/map.js" defer></script>
 </head>
-<body data-canteen-id="" data-api-root="/canteen-tracker/api/canteens" data-site-root="/canteen-tracker/" data-static-site data-pages-backend="">
+<body data-canteen-id="" data-api-root="/canteen-tracker/api/canteens" data-site-root="/canteen-tracker/" data-static-site data-pages-backend="https://andryxxa.pythonanywhere.com">
   <header class="topbar">
     <div class="shell topbar-inner">
       <a class="brand" href="/canteen-tracker/">
         <span class="brand-mark" aria-hidden="true"><i></i></span>
         <span class="brand-name">Перемена <span class="brand-campus">РТУ МИРЭА</span></span>
       </a>
-      
+
       <nav class="top-nav" aria-label="Навигация по странице">
         <a href="#locations">Точки питания</a>
         <a href="#campus-map">Карта</a>
       </nav>
-      
+
       <button class="theme-button" type="button"><span class="theme-icon" aria-hidden="true"></span><span class="theme-label">Светлая тема</span></button>
     </div>
   </header>
 
   <main class="shell">
-    
+
       <section class="intro" aria-labelledby="page-title">
         <p class="campus">РТУ МИРЭА · Вернадского, 78</p>
         <h1 id="page-title">Где поесть<br>на перемене<span>.</span></h1>
@@ -48,7 +48,7 @@
             <span class="counter" id="counter" hidden></span>
           </div>
           <div class="list-tools">
-            <button type="button" class="filter-button" id="open-filter" aria-pressed="false" hidden>Только открытые</button>
+            <button type="button" class="filter-button" id="open-filter" aria-pressed="false">Только открытые</button>
           </div>
           <div id="canteens" aria-busy="true">
             <p class="message" role="status">Загружаем список столовых…</p>
@@ -87,62 +87,62 @@
                 <span class="map-label" data-map-floor="2" data-map-x="599" data-map-y="327">Главный вход</span>
                 <span class="map-label" data-map-floor="2" data-map-x="907" data-map-y="345">Корпус А</span>
                 <span class="map-label" data-map-floor="1" data-map-x="396" data-map-y="398">Корпус И</span>
-                
+
                   <button class="map-pin" type="button" data-map-floor="2" data-map-x="633" data-map-y="278" data-canteen-ids="1" aria-label="Верхний UNIfood, этаж 2" aria-controls="map-place-1" aria-expanded="false" hidden>
                     1<span>Верхний UNIfood</span>
                   </button>
-                
+
                   <button class="map-pin" type="button" data-map-floor="2" data-map-x="560" data-map-y="233" data-canteen-ids="2" aria-label="Левый буфет, этаж 2" aria-controls="map-place-2" aria-expanded="false" hidden>
                     2<span>Левый буфет</span>
                   </button>
-                
+
                   <button class="map-pin" type="button" data-map-floor="2" data-map-x="635" data-map-y="235" data-canteen-ids="3" aria-label="Правый буфет, этаж 2" aria-controls="map-place-3" aria-expanded="false" hidden>
                     3<span>Правый буфет</span>
                   </button>
-                
+
                   <button class="map-pin" type="button" data-map-floor="1" data-map-x="613" data-map-y="233" data-canteen-ids="4" aria-label="Нижний UNIfood, этаж 1" aria-controls="map-place-4" aria-expanded="false" hidden>
                     4<span>Нижний UNIfood</span>
                   </button>
-                
+
                   <button class="map-pin" type="button" data-map-floor="2" data-map-x="806" data-map-y="247" data-canteen-ids="5" aria-label="Пандасад, этаж 2" aria-controls="map-place-5" aria-expanded="false" hidden>
                     5<span>Пандасад</span>
                   </button>
-                
+
                   <button class="map-pin" type="button" data-map-floor="1" data-map-x="733" data-map-y="254" data-canteen-ids="6" aria-label="Столовая около медпункта, этаж 1" aria-controls="map-place-6" aria-expanded="false" hidden>
                     6<span>Столовая около медпункта</span>
                   </button>
-                
+
                   <button class="map-pin" type="button" data-map-floor="2" data-map-x="697" data-map-y="209" data-canteen-ids="7" aria-label="Столовая в корпусе В, этаж 2" aria-controls="map-place-7" aria-expanded="false" hidden>
                     7<span>Столовая в корпусе В</span>
                   </button>
-                
+
                   <button class="map-pin" type="button" data-map-floor="1" data-map-x="415" data-map-y="330" data-canteen-ids="8" aria-label="Буфет у КЗ, этаж 1" aria-controls="map-place-8" aria-expanded="false" hidden>
                     8<span>Буфет у КЗ</span>
                   </button>
-                
+
               </div>
             </div>
             <div class="map-key" role="group" aria-label="Точки на этом этаже" hidden>
-              
+
                 <button class="map-key-item" type="button" data-map-floor="2" data-map-key="1" aria-controls="map-place-1" aria-expanded="false" hidden><span>1</span>Верхний UNIfood</button>
-              
+
                 <button class="map-key-item" type="button" data-map-floor="2" data-map-key="2" aria-controls="map-place-2" aria-expanded="false" hidden><span>2</span>Левый буфет</button>
-              
+
                 <button class="map-key-item" type="button" data-map-floor="2" data-map-key="3" aria-controls="map-place-3" aria-expanded="false" hidden><span>3</span>Правый буфет</button>
-              
+
                 <button class="map-key-item" type="button" data-map-floor="1" data-map-key="4" aria-controls="map-place-4" aria-expanded="false" hidden><span>4</span>Нижний UNIfood</button>
-              
+
                 <button class="map-key-item" type="button" data-map-floor="2" data-map-key="5" aria-controls="map-place-5" aria-expanded="false" hidden><span>5</span>Пандасад</button>
-              
+
                 <button class="map-key-item" type="button" data-map-floor="1" data-map-key="6" aria-controls="map-place-6" aria-expanded="false" hidden><span>6</span>Столовая около медпункта</button>
-              
+
                 <button class="map-key-item" type="button" data-map-floor="2" data-map-key="7" aria-controls="map-place-7" aria-expanded="false" hidden><span>7</span>Столовая в корпусе В</button>
-              
+
                 <button class="map-key-item" type="button" data-map-floor="1" data-map-key="8" aria-controls="map-place-8" aria-expanded="false" hidden><span>8</span>Буфет у КЗ</button>
-              
+
             </div>
             <div class="map-destinations">
-              
+
                 <div class="map-destination" id="map-place-1" hidden>
                   <h3>Верхний UNIfood</h3>
                   <div class="map-queue">
@@ -152,15 +152,17 @@
                   </div>
                   <p>В главном холле, напротив гардероба</p>
                   <div class="map-place-links">
-                    
+
+                      <button class="outline-button" type="button" data-map-report="1" aria-controls="map-report-1" aria-expanded="false" disabled>Отметить очередь</button>
+
                     <a class="text-link" href="/canteen-tracker/canteens/1/">Открыть карточку</a>
-                    
+
                       <a class="text-link" href="https://pulse.mirea.ru/services/maps?campus=019f9340-d2cc-7c8a-8472-2cbcc2dd3de3&amp;room=019d2f38-e7c7-7916-93e9-22524db94331" target="_blank" rel="noopener noreferrer">Открыть точку в Пульсе</a>
-                    
+
                   </div>
                   <div id="map-report-1" class="map-report" hidden></div>
                 </div>
-              
+
                 <div class="map-destination" id="map-place-2" hidden>
                   <h3>Левый буфет</h3>
                   <div class="map-queue">
@@ -170,15 +172,17 @@
                   </div>
                   <p>В коридоре слева от главного холла, если идти от входа</p>
                   <div class="map-place-links">
-                    
+
+                      <button class="outline-button" type="button" data-map-report="2" aria-controls="map-report-2" aria-expanded="false" disabled>Отметить очередь</button>
+
                     <a class="text-link" href="/canteen-tracker/canteens/2/">Открыть карточку</a>
-                    
+
                       <a class="text-link" href="https://pulse.mirea.ru/services/maps?campus=019f9340-d2cc-7c8a-8472-2cbcc2dd3de3&amp;room=019d2f3f-be91-7194-96f1-099d96374551" target="_blank" rel="noopener noreferrer">Открыть точку в Пульсе</a>
-                    
+
                   </div>
                   <div id="map-report-2" class="map-report" hidden></div>
                 </div>
-              
+
                 <div class="map-destination" id="map-place-3" hidden>
                   <h3>Правый буфет</h3>
                   <div class="map-queue">
@@ -188,15 +192,17 @@
                   </div>
                   <p>В коридоре справа от главного холла, если идти от входа</p>
                   <div class="map-place-links">
-                    
+
+                      <button class="outline-button" type="button" data-map-report="3" aria-controls="map-report-3" aria-expanded="false" disabled>Отметить очередь</button>
+
                     <a class="text-link" href="/canteen-tracker/canteens/3/">Открыть карточку</a>
-                    
+
                       <a class="text-link" href="https://pulse.mirea.ru/services/maps?campus=019f9340-d2cc-7c8a-8472-2cbcc2dd3de3&amp;room=019d2f3f-be91-74ac-8c21-ad971063736c" target="_blank" rel="noopener noreferrer">Открыть точку в Пульсе</a>
-                    
+
                   </div>
                   <div id="map-report-3" class="map-report" hidden></div>
                 </div>
-              
+
                 <div class="map-destination" id="map-place-4" hidden>
                   <h3>Нижний UNIfood</h3>
                   <div class="map-queue">
@@ -206,15 +212,17 @@
                   </div>
                   <p>У центральной лестницы</p>
                   <div class="map-place-links">
-                    
+
+                      <button class="outline-button" type="button" data-map-report="4" aria-controls="map-report-4" aria-expanded="false" disabled>Отметить очередь</button>
+
                     <a class="text-link" href="/canteen-tracker/canteens/4/">Открыть карточку</a>
-                    
+
                       <a class="text-link" href="https://pulse.mirea.ru/services/maps?campus=019f9340-d2cc-7c8a-8472-2cbcc2dd3de3&amp;room=019d2f38-e7c6-74e6-97d3-004106c6e75e" target="_blank" rel="noopener noreferrer">Открыть точку в Пульсе</a>
-                    
+
                   </div>
                   <div id="map-report-4" class="map-report" hidden></div>
                 </div>
-              
+
                 <div class="map-destination" id="map-place-5" hidden>
                   <h3>Пандасад</h3>
                   <div class="map-queue">
@@ -224,15 +232,17 @@
                   </div>
                   <p>Корпус Б, точка с вывеской «Пандасад»</p>
                   <div class="map-place-links">
-                    
+
+                      <button class="outline-button" type="button" data-map-report="5" aria-controls="map-report-5" aria-expanded="false" disabled>Отметить очередь</button>
+
                     <a class="text-link" href="/canteen-tracker/canteens/5/">Открыть карточку</a>
-                    
+
                       <a class="text-link" href="https://pulse.mirea.ru/services/maps?campus=019f9340-d2cc-7c8a-8472-2cbcc2dd3de3&amp;room=019d2e56-6a94-732f-b6d6-786a309ac87e" target="_blank" rel="noopener noreferrer">Открыть точку в Пульсе</a>
-                    
+
                   </div>
                   <div id="map-report-5" class="map-report" hidden></div>
                 </div>
-              
+
                 <div class="map-destination" id="map-place-6" hidden>
                   <h3>Столовая около медпункта</h3>
                   <div class="map-queue">
@@ -242,15 +252,17 @@
                   </div>
                   <p>Рядом с медпунктом на первом этаже</p>
                   <div class="map-place-links">
-                    
+
+                      <button class="outline-button" type="button" data-map-report="6" aria-controls="map-report-6" aria-expanded="false" disabled>Отметить очередь</button>
+
                     <a class="text-link" href="/canteen-tracker/canteens/6/">Открыть карточку</a>
-                    
+
                       <a class="text-link" href="https://pulse.mirea.ru/services/maps?campus=019f9340-d2cc-7c8a-8472-2cbcc2dd3de3&amp;room=019d2f38-e7c7-77fe-9f3a-c7cc7c094c2f" target="_blank" rel="noopener noreferrer">Открыть точку в Пульсе</a>
-                    
+
                   </div>
                   <div id="map-report-6" class="map-report" hidden></div>
                 </div>
-              
+
                 <div class="map-destination" id="map-place-7" hidden>
                   <h3>Столовая в корпусе В</h3>
                   <div class="map-queue">
@@ -260,15 +272,17 @@
                   </div>
                   <p>Помещение В-314 в фильтре «Столовая» на втором этаже карты Пульса</p>
                   <div class="map-place-links">
-                    
+
+                      <button class="outline-button" type="button" data-map-report="7" aria-controls="map-report-7" aria-expanded="false" disabled>Отметить очередь</button>
+
                     <a class="text-link" href="/canteen-tracker/canteens/7/">Открыть карточку</a>
-                    
+
                       <a class="text-link" href="https://pulse.mirea.ru/services/maps?campus=019f9340-d2cc-7c8a-8472-2cbcc2dd3de3&amp;room=019d2e6f-7b21-758a-9e7a-1a21bc63a0c0" target="_blank" rel="noopener noreferrer">Открыть точку в Пульсе</a>
-                    
+
                   </div>
                   <div id="map-report-7" class="map-report" hidden></div>
                 </div>
-              
+
                 <div class="map-destination" id="map-place-8" hidden>
                   <h3>Буфет у КЗ</h3>
                   <div class="map-queue">
@@ -278,19 +292,19 @@
                   </div>
                   <p>Корпус И, рядом с И-107, у прохода к Киберзоне</p>
                   <div class="map-place-links">
-                    
+
+                      <button class="outline-button" type="button" data-map-report="8" aria-controls="map-report-8" aria-expanded="false" disabled>Отметить очередь</button>
+
                     <a class="text-link" href="/canteen-tracker/canteens/8/">Открыть карточку</a>
-                    
+
                   </div>
                   <div id="map-report-8" class="map-report" hidden></div>
                 </div>
-              
+
             </div>
           </div>
           <div class="map-note">
-            
-              <p>Карта и меню доступны. Онлайн-отметки очереди ждут подключения сервера.</p>
-            
+
             <p id="map-help">Нажмите на метку, чтобы посмотреть карточку точки.</p>
             <ul class="map-queue-legend" aria-label="Цвета меток очереди">
               <li data-queue-level="low">Небольшая</li>
@@ -326,12 +340,12 @@
           <a class="primary-button" id="preview-detail" href="/canteen-tracker/">Открыть карточку</a>
         </div>
       </dialog>
-    
+
   </main>
 
   <template id="queue-report-template">
     <form class="queue-report" method="post">
-      
+
       <fieldset>
         <legend>Как сейчас с очередью?</legend>
         <div class="queue-options">
