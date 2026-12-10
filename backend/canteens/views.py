@@ -1,13 +1,25 @@
-from zoneinfo import ZoneInfo # zoneinfo — встроенный модуль Python, ZoneInfo — класс для часовых поясов.
+import json
+from uuid import UUID
+from zoneinfo import ZoneInfo
 
+from django.db import transaction
+from django.db.models import OuterRef, Subquery
 from django.http import JsonResponse # создание http-ответа с данными в формате JSON
 from django.utils import timezone # для работы со временем
-from django.views.decorators.http import require_GET
+from django.views.decorators.http import require_GET, require_POST
 
-from .models import Canteen, Menu
+from .models import Canteen, Menu, Report
+from .queue import fresh_queue_votes, queue_status, queue_voter
+
+
+def canteens_with_queue():
+    latest = Report.objects.filter(canteen_id=OuterRef("pk")).order_by("-created_at", "-pk")
+    return Canteen.objects.annotate(
+        last_report_at=Subquery(latest.values("created_at")[:1]),
+    )
 
 # сбор данных одной столовой для ответа API
-def canteen_data(canteen):
+def canteen_data(canteen, now, votes):
     is_open = None
 
     # если расписание заполнено, проверяем день недели и местное время.
@@ -17,11 +29,13 @@ def canteen_data(canteen):
         and canteen.opens_at is not None
         and canteen.closes_at is not None
     ):
-        now = timezone.localtime(timezone.now(), ZoneInfo(canteen.timezone))
+        local_now = timezone.localtime(now, ZoneInfo(canteen.timezone))
         is_open = (
-            now.isoweekday() in canteen.working_days
-            and canteen.opens_at <= now.time() < canteen.closes_at
+            local_now.isoweekday() in canteen.working_days
+            and canteen.opens_at <= local_now.time() < canteen.closes_at
         )
+
+    status, vote_count = queue_status(votes)
 
     return {
         "id": canteen.id,
@@ -33,36 +47,90 @@ def canteen_data(canteen):
         "longitude": canteen.longitude,
         "opening_hours": canteen.opening_hours,
         "is_open": is_open,
-        "occupancy_status": "unknown",
-        "last_report_at": None,
+        "occupancy_status": status,
+        "fresh_report_count": vote_count,
+        "last_report_at": canteen.last_report_at,
     }
 
 @require_GET
+@transaction.atomic
 def canteen_list(request):
-    canteens = Canteen.objects.order_by("id")
-    data = [canteen_data(canteen) for canteen in canteens]
+    now = timezone.now()
+    canteens = list(canteens_with_queue().order_by("id"))
+    votes = fresh_queue_votes([canteen.id for canteen in canteens], now)
+    data = [canteen_data(canteen, now, votes[canteen.id]) for canteen in canteens]
     return JsonResponse(data, safe=False)
 
-def canteen_not_found():
+def api_error(code, message, status, fields=None):
     return JsonResponse(
-        {
-            "error": {
-                "code": "canteen_not_found",
-                "message": "Точка питания не найдена.",
-                "fields": {},
-            }
-        },
-        status=404,
+        {"error": {"code": code, "message": message, "fields": fields or {}}},
+        status=status,
     )
 
 
+def canteen_not_found():
+    return api_error("canteen_not_found", "Точка питания не найдена.", 404)
+
+
 @require_GET
+@transaction.atomic
 def canteen_detail(request, canteen_id):
-    canteen = Canteen.objects.filter(id=canteen_id).first()
+    now = timezone.now()
+    canteen = canteens_with_queue().filter(id=canteen_id).first()
     if canteen is None:
         return canteen_not_found()
 
-    return JsonResponse(canteen_data(canteen))
+    votes = fresh_queue_votes([canteen.id], now)
+    return JsonResponse(canteen_data(canteen, now, votes[canteen.id]))
+
+
+@require_POST
+def create_report(request, canteen_id):
+    return save_report(request, canteen_id, queue_voter(request))
+
+
+def save_report(request, canteen_id, voter_id):
+    if not Canteen.objects.filter(pk=canteen_id).exists():
+        return canteen_not_found()
+
+    try:
+        payload = json.loads(request.body)
+    except (ValueError, RecursionError):
+        return api_error("invalid_json", "Некорректный формат JSON.", 400)
+    if not isinstance(payload, dict):
+        return api_error("invalid_json", "Некорректный формат JSON.", 400)
+
+    errors = {}
+    level = payload.get("level")
+    if level not in Report.Level.values:
+        errors["level"] = "Допустимые значения: low, medium, high."
+    submission_id = payload.get("submission_id")
+    try:
+        submission_id = UUID(submission_id) if isinstance(submission_id, str) else None
+    except ValueError:
+        submission_id = None
+    if submission_id is None:
+        errors["submission_id"] = "Укажите корректный UUID."
+    if errors:
+        return api_error("validation_error", "Проверьте данные отметки.", 400, errors)
+
+    report, created = Report.objects.get_or_create(
+        submission_id=submission_id,
+        defaults={"level": level, "canteen_id": canteen_id, "voter_id": voter_id},
+    )
+    if report.canteen_id != canteen_id or report.level != level:
+        return api_error(
+            "submission_conflict",
+            "Идентификатор отправки уже использован с другими данными.",
+            409,
+        )
+    return JsonResponse({
+        "id": report.id,
+        "canteen_id": report.canteen_id,
+        "level": report.level,
+        "submission_id": report.submission_id,
+        "created_at": report.created_at,
+    }, status=201 if created else 200)
 
 # сбор данных одного блюда для json-ответа
 def dish_data(dish):
@@ -101,13 +169,15 @@ def canteen_menu(request, canteen_id):
 
     # проверка времеми предложения блюд по местному времени столовой.
     now = timezone.localtime(timezone.now(), ZoneInfo(canteen.timezone)).time()
+    include_scheduled = request.GET.get("include_scheduled") == "1"
     dishes = []
 
     for dish in menu.dishes.filter(canteen=canteen, is_available=True).order_by("id"):
-        if dish.available_from is not None and now < dish.available_from:
-            continue
-        if dish.available_until is not None and now >= dish.available_until:
-            continue
+        if not include_scheduled:
+            if dish.available_from is not None and now < dish.available_from:
+                continue
+            if dish.available_until is not None and now >= dish.available_until:
+                continue
         dishes.append(dish_data(dish))
 
     return JsonResponse({

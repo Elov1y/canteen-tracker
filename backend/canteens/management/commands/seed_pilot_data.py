@@ -19,14 +19,17 @@ class Command(BaseCommand):
         )
 
         for canteen_data in canteens:
-            canteen_id = canteen_data.pop("id")
+            canteen_id = canteen_data["id"]
             # Django ищет точку питания по id. если находит, обновляет её с полями canteen_data
-            Canteen.objects.update_or_create(id=canteen_id, defaults=canteen_data)
-
-        for filename in ("menu-1.json", "menu-2.json", "menu-3.json"):
+            Canteen.objects.update_or_create(
+                id=canteen_id,
+                defaults={field: value for field, value in canteen_data.items() if field != "id"},
+            )
+            filename = f"menu-{canteen_id}.json"
             menu_data = json.loads(
                 (examples_dir / filename).read_text(encoding="utf-8"))
-            canteen_id = menu_data["canteen_id"]
+            if menu_data["canteen_id"] != canteen_id:
+                raise CommandError(f"{filename}: меню относится к другой точке.")
             dishes = []
 
             for dish_data in menu_data["dishes"]:
@@ -36,14 +39,23 @@ class Command(BaseCommand):
                     raise CommandError(
                         f"{filename}: блюдо {dish_id} относится к другой точке."
                     )
-                # сохранения блюда и добавление его в список позиций меню
+                if Dish.objects.filter(id=dish_id).exclude(canteen_id=canteen_id).exists():
+                    raise CommandError(
+                        f"{filename}: номер блюда {dish_id} занят другой точкой."
+                    )
+
+                # Отсутствующие параметры означают, что в меню их не указали.
+                for field in (
+                    "portion_grams", "portion_ml", "calories", "calories_unit",
+                    "description", "available_from", "available_until",
+                ):
+                    dish_data.setdefault(field, None)
                 dish, _ = Dish.objects.update_or_create(id=dish_id, defaults=dish_data)
                 dishes.append(dish)
 
             menu, _ = Menu.objects.update_or_create(
-                id=menu_data["id"],
+                canteen_id=canteen_id,
                 defaults={
-                    "canteen_id": canteen_id,
                     "valid_on": menu_data["valid_on"],
                 },
             )

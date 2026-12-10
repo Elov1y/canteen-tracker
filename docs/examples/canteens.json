@@ -8,37 +8,113 @@
     "latitude": null,
     "longitude": null,
     "opening_hours": "Пн–Сб: 09:00–21:00; Вс: выходной",
-    "working_days": [1, 2, 3, 4, 5, 6],
+    "working_days": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
     "opens_at": "09:00",
     "closes_at": "21:00",
     "timezone": "Europe/Moscow"
   },
   {
     "id": 2,
-    "name": "Buffet (left side)",
+    "name": "Левый буфет",
     "building": "А",
     "floor": "2",
-    "landmark": "Вернадского, 78. В корпусе А, правая штанина. Декорации — аквариум с пузырьками",
+    "landmark": "Вернадского, 78. Буфет в коридоре слева от главного холла, если идти от главного входа.",
     "latitude": null,
     "longitude": null,
     "opening_hours": "Пн–Сб: 09:00–18:00; Вс: выходной",
-    "working_days": [1, 2, 3, 4, 5, 6],
+    "working_days": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
     "opens_at": "09:00",
     "closes_at": "18:00",
     "timezone": "Europe/Moscow"
   },
   {
     "id": 3,
-    "name": "Buffet (right side)",
+    "name": "Правый буфет",
     "building": "А",
     "floor": "2",
-    "landmark": "Вернадского, 78. В корпусе А, правая штанина. Декорации — лианы и растения",
+    "landmark": "Вернадского, 78. Буфет в коридоре справа от главного холла, если идти от главного входа.",
     "latitude": null,
     "longitude": null,
     "opening_hours": "Пн–Сб: 09:00–18:00; Вс: выходной",
-    "working_days": [1, 2, 3, 4, 5, 6],
+    "working_days": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
     "opens_at": "09:00",
     "closes_at": "18:00",
+    "timezone": "Europe/Moscow"
+  },
+  {
+    "id": 4,
+    "name": "Нижний UNIfood",
+    "building": "А",
+    "floor": "1",
+    "landmark": "Вернадского, 78. На первом этаже возле центральной лестницы.",
+    "latitude": null,
+    "longitude": null,
+    "opening_hours": "",
+    "timezone": "Europe/Moscow"
+  },
+  {
+    "id": 5,
+    "name": "Пандасад (Якитория)",
+    "building": "Б",
+    "floor": "2",
+    "landmark": "Вернадского, 78. Корпус Б, точка с вывеской «Пандасад».",
+    "latitude": null,
+    "longitude": null,
+    "opening_hours": "",
+    "timezone": "Europe/Moscow"
+  },
+  {
+    "id": 6,
+    "name": "Столовая около медпункта",
+    "building": "",
+    "floor": "1",
+    "landmark": "Вернадского, 78. На первом этаже, рядом с медпунктом.",
+    "latitude": null,
+    "longitude": null,
+    "opening_hours": "",
+    "timezone": "Europe/Moscow"
+  },
+  {
+    "id": 7,
+    "name": "Столовая в корпусе В",
+    "building": "В",
+    "floor": "2",
+    "landmark": "Вернадского, 78. Столовая в корпусе В, помещение В-314 на плане Пульса.",
+    "latitude": null,
+    "longitude": null,
+    "opening_hours": "",
+    "timezone": "Europe/Moscow"
+  },
+  {
+    "id": 8,
+    "name": "Буфет у КЗ",
+    "building": "И",
+    "floor": "1",
+    "landmark": "Вернадского, 78. В корпусе И рядом с И-107, у прохода к Киберзоне.",
+    "latitude": null,
+    "longitude": null,
+    "opening_hours": "",
     "timezone": "Europe/Moscow"
   }
 ]

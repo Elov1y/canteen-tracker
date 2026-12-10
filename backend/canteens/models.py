@@ -57,3 +57,24 @@ class Menu(models.Model):
     dishes = models.ManyToManyField(Dish, blank=True, related_name="menus")
     valid_on = models.DateField(null=True, blank=True)
     updated_at = models.DateTimeField(auto_now=True)
+
+
+class Report(models.Model):
+    class Level(models.TextChoices):
+        LOW = "low", "Небольшая очередь"
+        MEDIUM = "medium", "Средняя очередь"
+        HIGH = "high", "Большая очередь"
+
+    canteen = models.ForeignKey(
+        Canteen, on_delete=models.CASCADE, related_name="reports"
+    )
+    level = models.CharField(max_length=6, choices=Level.choices)
+    submission_id = models.UUIDField(unique=True, editable=False)
+    voter_id = models.UUIDField(null=True, editable=False)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        indexes = [
+            models.Index(fields=["canteen", "-created_at", "-id"]),
+            models.Index(fields=["canteen", "voter_id", "-created_at", "-id"]),
+        ]
