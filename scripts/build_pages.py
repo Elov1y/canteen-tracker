@@ -48,9 +48,10 @@ def build(output, prefix, pages_backend):
         destination.write_bytes(content)
 
     def page(identifier=None):
-        return render_frontend(
+        html = render_frontend(
             request.get("/"), identifier, static_site=True, pages_backend=pages_backend,
         ).content
+        return b"\n".join(line.rstrip() for line in html.splitlines()) + b"\n"
 
     write("index.html", page())
     catalog = json.loads(canteen_list(request.get("/api/canteens")).content)
