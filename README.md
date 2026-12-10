@@ -217,7 +217,7 @@ python scripts/build_pages.py frontend/dist --prefix /canteen-tracker/
 Для онлайн-очередей к команде сборки добавляется
 `--api-origin https://ИМЯ.pythonanywhere.com`. В окружении Django задаются
 `DJANGO_ALLOWED_HOSTS` с адресом сервера без протокола,
-`DJANGO_PAGES_ORIGIN` с HTTPS-доменом Pages без пути и
+`DJANGO_PAGES_ORIGIN` с HTTPS-доменом Pages без пути (несколько доменов через пробел) и
 `DJANGO_PUBLIC_HTTPS=1`. На сервере нужно выполнить `migrate`,
 `seed_pilot_data` и `collectstatic`. База SQLite хранится на сервере.
 

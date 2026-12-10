@@ -20,7 +20,7 @@ class PagesApiMiddleware:
     def __call__(self, request):
         origin = request.headers.get("Origin")
         allowed = (
-            settings.PAGES_ORIGIN and origin == settings.PAGES_ORIGIN
+            origin in settings.PAGES_ORIGINS
             and request.path.startswith("/api/")
         )
         if not allowed:
@@ -37,7 +37,7 @@ class PagesApiMiddleware:
 
 
 def allowed_page(request):
-    return settings.PAGES_ORIGIN and request.headers.get("Origin") == settings.PAGES_ORIGIN
+    return request.headers.get("Origin") in settings.PAGES_ORIGINS
 
 
 @require_GET

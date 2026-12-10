@@ -100,7 +100,7 @@ class ReportTests(TestCase):
         response = self.submit(client=client, HTTP_X_CSRFTOKEN=client.cookies["csrftoken"].value)
         self.assertEqual(response.status_code, 201)
 
-    @override_settings(PAGES_ORIGIN="https://project.github.io")
+    @override_settings(PAGES_ORIGINS=("https://project.github.io", "https://team.github.io"))
     def test_pages_reports_use_signed_voter_without_cross_site_cookies(self):
         creator = Client(enforce_csrf_checks=True)
         origin = "https://project.github.io"
@@ -110,6 +110,9 @@ class ReportTests(TestCase):
         preflight = creator.options(reports_url, HTTP_ORIGIN=origin)
         self.assertEqual(preflight["Access-Control-Allow-Origin"], origin)
         self.assertIn("Authorization", preflight["Access-Control-Allow-Headers"])
+        second_origin = creator.get(token_url, HTTP_ORIGIN="https://team.github.io")
+        self.assertEqual(second_origin["Access-Control-Allow-Origin"], "https://team.github.io")
+        self.assertEqual(creator.get(token_url, HTTP_ORIGIN="https://other.github.io").status_code, 403)
         self.assertEqual(self.submit(url=reports_url, HTTP_ORIGIN=origin).status_code, 401)
 
         for count in (1, 2):

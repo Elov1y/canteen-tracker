@@ -28,7 +28,9 @@ SECRET_KEY = os.environ['DJANGO_SECRET_KEY']
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = os.environ.get("DJANGO_DEBUG") == "1"
 ALLOWED_HOSTS = ["127.0.0.1", "localhost"] + os.environ.get("DJANGO_ALLOWED_HOSTS", "").split()
-PAGES_ORIGIN = os.environ.get("DJANGO_PAGES_ORIGIN", "").rstrip("/")
+PAGES_ORIGINS = tuple(
+    origin.rstrip("/") for origin in os.environ.get("DJANGO_PAGES_ORIGIN", "").split()
+)
 SESSION_COOKIE_SECURE = CSRF_COOKIE_SECURE = os.environ.get("DJANGO_PUBLIC_HTTPS") == "1"
 
 # Application definition
